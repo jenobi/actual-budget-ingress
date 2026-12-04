@@ -24,7 +24,7 @@ COPY index.js ./
 RUN mkdir -p /tmp/actual-api-data && chown -R node:node /tmp/actual-api-data
 
 # Install curl in the runtime stage so Docker can use it for the health check
-RUN apk add --no-cache curl
+RUN apk add --no-cache curl tzdata
 
 # Dynamically reference the PORT environment variable
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
