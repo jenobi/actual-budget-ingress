@@ -3,6 +3,9 @@
   "extends": [
     "config:recommended"
   ],
+  "baseBranchPatterns": [
+    "develop"
+  ],
   "packageRules": [
     {
       "description": "Group all GitHub Actions updates together",
