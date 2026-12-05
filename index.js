@@ -15,11 +15,20 @@ const LEVELS = { debug: 0, info: 1, warn: 2, error: 3 };
 const LOG_LEVEL = (process.env.LOG_LEVEL || 'info').toLowerCase().trim();
 const CURRENT_WEIGHT = LEVELS[LOG_LEVEL] !== undefined ? LEVELS[LOG_LEVEL] : 1;
 
+// simple function for generating the current time for timestamping logs
+const getTimestamp = () => {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  return `[${date} ${time}]`;
+};
+
 const logger = {
-  debug: (...args) => { if (CURRENT_WEIGHT <= 0) console.log('🔍 [DEBUG]', ...args); },
-  info:  (...args) => { if (CURRENT_WEIGHT <= 1) console.log('ℹ️ [INFO]',  ...args); },
-  warn:  (...args) => { if (CURRENT_WEIGHT <= 2) console.warn('⚠️ [WARN]',  ...args); },
-  error: (...args) => { if (CURRENT_WEIGHT <= 3) console.error('❌ [ERROR]', ...args); }
+  debug: (...args) => { if (CURRENT_WEIGHT <= 0) console.log(getTimestamp(), '🔍 [DEBUG]', ...args); },
+  info:  (...args) => { if (CURRENT_WEIGHT <= 1) console.log(getTimestamp(), 'ℹ️ [INFO]',  ...args); },
+  warn:  (...args) => { if (CURRENT_WEIGHT <= 2) console.warn(getTimestamp(), '⚠️ [WARN]',  ...args); },
+  error: (...args) => { if (CURRENT_WEIGHT <= 3) console.error(getTimestamp(), '❌ [ERROR]', ...args); }
 };
 
 // Intercept known Actual API package unhandled rejections to prevent Express crashes
